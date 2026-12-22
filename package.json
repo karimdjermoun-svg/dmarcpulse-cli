@@ -1,0 +1,39 @@
+{
+  "name": "dmarcpulse-cli",
+  "version": "0.1.0",
+  "description": "Zero-dependency CLI & GitHub Action to verify live DMARC, SPF 10-lookup, and DKIM DNS records via DMARCPulse.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "dmarcpulse-cli": "./bin/dmarcpulse-check.mjs",
+    "dmarcpulse-check": "./bin/dmarcpulse-check.mjs"
+  },
+  "files": [
+    "bin/dmarcpulse-check.mjs",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dmarc",
+    "spf",
+    "dkim",
+    "bimi",
+    "dns",
+    "cli",
+    "github-action",
+    "email-deliverability",
+    "dmarcpulse"
+  ],
+  "homepage": "https://getdmarcpulse.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karimdjermoun-svg/dmarcpulse-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/karimdjermoun-svg/dmarcpulse-cli/issues"
+  }
+}

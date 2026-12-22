@@ -1,0 +1,27 @@
+name: "DMARCPulse DNS & DMARC Check"
+description: "Verify live DMARC, SPF (10-lookup limit), and DKIM DNS records after deploy via DMARCPulse."
+author: "DMARCPulse"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  domain:
+    description: "Domain name to check (e.g. example.com)"
+    required: true
+  strict:
+    description: "Fail the workflow if DMARC is missing, SPF > 10 lookups, or grade is D/F"
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run DMARCPulse CLI Check
+      shell: bash
+      run: |
+        FLAGS=""
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          FLAGS="--strict"
+        fi
+        node "${{ github.action_path }}/bin/dmarcpulse-check.mjs" "${{ inputs.domain }}" $FLAGS
